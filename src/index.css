@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-void: #0A0A14;
+    --bg-card: rgba(18, 18, 34, 0.75);
+    --bg-card-hover: rgba(28, 28, 52, 0.85);
+    --accent-violet: #7B61FF;
+    --accent-cyan: #00F0FF;
+    --accent-pink: #FF61D2;
+    --text-fantome: #F0EFF4;
+    --text-muted: #94A3B8;
+  }
+
+  body {
+    background-color: var(--bg-void);
+    color: var(--text-fantome);
+    font-family: 'Sora', sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: 'Sora', sans-serif;
+    letter-spacing: -0.03em;
+  }
+
+  .font-serif-italic {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+  }
+
+  .font-mono-code {
+    font-family: 'Fira Code', monospace;
+  }
+}
+
+/* Glassmorphism & Cards */
+.glass-card {
+  background: rgba(18, 18, 34, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(123, 97, 255, 0.18);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  border-radius: 2.25rem;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.glass-card:hover {
+  background: rgba(26, 26, 48, 0.85);
+  border-color: rgba(123, 97, 255, 0.4);
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 16px 48px -8px rgba(123, 97, 255, 0.25);
+}
+
+.glass-nav {
+  background: rgba(10, 10, 20, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(123, 97, 255, 0.2);
+}
+
+/* Glow Effects */
+.glow-violet {
+  box-shadow: 0 0 40px -5px rgba(123, 97, 255, 0.5);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 40px -5px rgba(0, 240, 255, 0.5);
+}
+
+.text-gradient-neon {
+  background: linear-gradient(135deg, #FFFFFF 0%, #7B61FF 50%, #00F0FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-purple {
+  background: linear-gradient(135deg, #7B61FF 0%, #FF61D2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Magnetic Button Feel */
+.btn-magnetic {
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.btn-magnetic:hover {
+  transform: scale(1.03) translateY(-1px);
+}
+
+.btn-magnetic:active {
+  transform: scale(0.98);
+}
+
+/* Pulsing Dots */
+@keyframes pulseGlow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+    box-shadow: 0 0 10px #00F0FF, 0 0 20px #00F0FF;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.8;
+    box-shadow: 0 0 15px #7B61FF, 0 0 30px #7B61FF;
+  }
+}
+
+.pulse-dot {
+  animation: pulseGlow 2.5s infinite ease-in-out;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0A14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(123, 97, 255, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(123, 97, 255, 0.6);
+}
